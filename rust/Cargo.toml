@@ -1,0 +1,20 @@
+[package]
+name = "kcam_core"
+version = "0.3.0"
+edition = "2021"
+
+[lib]
+name = "kcam_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+jni = { version = "0.21", default-features = false }
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+rayon = "1.10"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
